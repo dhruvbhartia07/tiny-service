@@ -1,12 +1,31 @@
 # Tiny HTTP service
 
-With Docker and the Compose plugin running, start the service from this directory:
+Run the commands below from the repository root. Both methods use port `8080`, so stop one before starting the other.
+
+## Run locally with Python
+
+Use Python 3.13 to match the Docker image. The service uses only the Python standard library, so there are no packages to install.
+
+```sh
+python app.py
+```
+
+The server runs in the foreground and listens on all interfaces on port `8080`. Try the endpoint checks below from another terminal. Press `Ctrl+C` in the server terminal to stop it.
+
+## Build and run with Docker Compose
+
+Install Docker with Docker Compose and make sure the Docker engine is running. Build the service image from the repository's `Dockerfile`, then start the container in the background.
 
 ```sh
 docker compose up --build -d
+docker compose ps
 ```
 
-Run `docker compose ps` and look for `(healthy)`. Try both endpoints locally:
+The first build may download the public Python image.
+
+Wait for `docker compose ps` to show `(healthy)`. Compose publishes the service at `127.0.0.1:8080` on the host and restarts the container if it exits unexpectedly. Use `docker compose logs service` to view its logs and `docker compose down` to stop and remove the container.
+
+## Check the endpoints
 
 ```sh
 curl http://127.0.0.1:8080/health
@@ -14,10 +33,6 @@ curl http://127.0.0.1:8080/hello
 ```
 
 `/health` returns `{"status": "ok"}`. `/hello` returns `{"message": "Hello!"}`.
-Docker restarts the service if its process exits.
-
-Run `docker compose down` to stop it.
-The first build may download the public Python image.
 
 ## Unit tests
 
