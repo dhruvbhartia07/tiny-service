@@ -18,3 +18,11 @@ Docker restarts the service if its process exits.
 
 Run `docker compose down` to stop it.
 The first build may download the public Python image.
+
+## Unit tests
+
+Run the tests from the repository root with Python. The tests use the standard library and run without a listening server.
+
+```sh
+python -B -m unittest -v
+```
