@@ -14,5 +14,7 @@ curl http://127.0.0.1:8080/hello
 ```
 
 `/health` returns `{"status": "ok"}`. `/hello` returns `{"message": "Hello!"}`.
-Docker restarts the service if its process exits. Run `docker compose down` to stop it.
+Docker restarts the service if its process exits.
+
+Run `docker compose down` to stop it.
 The first build may download the public Python image.
