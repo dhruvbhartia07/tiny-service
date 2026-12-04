@@ -1,18 +1,11 @@
 # Tiny HTTP service
 
-With Docker and the Compose plugin running, start the service from this directory:
+With Docker running and Docker Compose installed, run these commands from the repo:
 
-```sh
-docker compose up --build -d
-```
+| Task | Windows PowerShell | macOS and Unix |
+| --- | --- | --- |
+| Build and start, then wait for the health check | `./dev.ps1 start` | `sh dev.sh start` |
+| Check service status | `./dev.ps1 status` | `sh dev.sh status` |
+| Stop the service | `./dev.ps1 stop` | `sh dev.sh stop` |
 
-Run `docker compose ps` and look for `(healthy)`. Try both endpoints locally:
-
-```sh
-curl http://127.0.0.1:8080/health
-curl http://127.0.0.1:8080/hello
-```
-
-`/health` returns `{"status": "ok"}`. `/hello` returns `{"message": "Hello!"}`.
-Docker restarts the service if its process exits. Run `docker compose down` to stop it.
-The first build may download the public Python image.
+Open [Hello](http://127.0.0.1:8080/hello) or [Health](http://127.0.0.1:8080/health) in your browser.
